@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorar · Skate Fix</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+
+    <style> /* reseteo básico de css */
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --negro: #0B0B0B;
+            --gris: #1A1A1A;
+            --blanco: #F5F5F2;
+            --rojo: #FF3B1F;            /* color de acento */
+            --linea: rgba(255, 255, 255, 0.15);
+        }
+
+        body {
+            background-color: var(--negro);
+            color: var(--blanco);
+            font-family: "Outfit", sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input {
+            font: inherit;
+            color: inherit;
+        }
+
+        button { cursor: pointer; }
+
+        [hidden] { display: none !important; }   /* asegura que lo oculto no se vea */
+
+        :focus-visible {
+            outline: 2px solid var(--blanco);
+            outline-offset: 3px;
+        }
+
+
+
+        .barra {
+            position: sticky;                   /* se queda arriba al bajar */
+            top: 0;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 1vw;
+            padding: 1.2vw 2.5vw;
+            background-color: var(--negro);
+            border-bottom: 1px solid var(--linea);
+        }
+
+        .logo {
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 2vw;
+            white-space: nowrap;
+            margin-right: 1vw;
+        }
+
+        .buscador {
+            flex: 1;                            /* ocupa el espacio libre */
+            display: flex;
+            align-items: center;
+            gap: 0.8vw;
+            padding: 0 1.2vw;
+            height: 3.2vw;
+            background-color: var(--gris);
+            border: 1px solid var(--linea);
+            border-radius: 2vw;
+            font-size: 1.1vw;
+            transition: border-color 0.4s ease;
+        }
+
+        .buscador:focus-within { border-color: var(--rojo); }
+
+        .buscador input {
+            flex: 1;
+            min-width: 0;
+            background: none;
+            border: none;
+            outline: none;
+        }
+
+        .boton {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 3.2vw;
+            padding: 0 1.5vw;
+            background: transparent;
+            border: 1px solid var(--linea);
+            border-radius: 2vw;
+            font-size: 1vw;
+            white-space: nowrap;
+            transition: background-color 0.4s ease, border-color 0.4s ease;
+        }
+
+        .boton:hover,
+        .boton[aria-expanded="true"] {
+            background-color: var(--rojo);
+            border-color: var(--rojo);
+        }
+
+        .boton.principal {
+            background-color: var(--rojo);
+            border-color: var(--rojo);
+        }
+
+        .boton.principal:hover {
+            background-color: var(--blanco);
+            border-color: var(--blanco);
+            color: var(--negro);
+        }
+
+        .boton.filtro {
+            width: 3.2vw;
+            padding: 0;
+            font-size: 1.4vw;
+        }
+
+
+
+        .filtros {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8vw;
+            padding: 1.2vw 2.5vw;
+            border-bottom: 1px solid var(--linea);
+        }
+
+        .filtros .boton[aria-pressed="true"] {
+            background-color: var(--rojo);
+            border-color: var(--rojo);
+        }
+
+
+
+        main { padding: 3vw 2.5vw 4vw; }
+
+        .encabezado {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 2vw;
+            margin-bottom: 2.5vw;
+        }
+
+        .encabezado h1 {
+            font-family: "Bebas Neue", sans-serif;
+            font-weight: 400;
+            font-size: 9vw;
+            line-height: 0.85;
+        }
+
+        .encabezado h1 span { color: var(--rojo); }
+
+        .selector {
+            display: flex;
+            padding: 0.3vw;
+            background-color: var(--gris);
+            border-radius: 3vw;
+        }
+
+        .selector button {
+            padding: 0.7vw 1.8vw;
+            background: transparent;
+            border: none;
+            border-radius: 3vw;
+            font-size: 1.1vw;
+            transition: background-color 0.4s ease;
+        }
+
+        .selector button[aria-pressed="true"] { background-color: var(--rojo); }
+
+
+
+        .grilla {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));   /* 2 columnas iguales */
+            gap: 2.5vw 1.5vw;
+        }
+
+        .foto {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background-color: var(--gris);
+            border-radius: 0.6vw;
+        }
+
+        .foto i {
+            font-size: 2.5vw;
+            opacity: 0.4;
+        }
+
+        .foto img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;                  /* llena el espacio sin deformarse */
+        }
+
+        .foto::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-color: var(--rojo);      /* misma capa roja de la pantalla principal */
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+        }
+
+        a.tarjeta:hover .foto::after,
+        a.tarjeta:focus-visible .foto::after { opacity: 0.5; }   /* solo en tableros: no tapa los videos */
+
+        article .foto::after { display: none; }
+
+        .foto video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;                /* se ve el video completo, sin recortes */
+            background-color: #000;
+        }
+
+        .tarjeta h2 {
+            margin-top: 1vw;
+            font-family: "Bebas Neue", sans-serif;
+            font-weight: 400;
+            font-size: 2.2vw;
+            line-height: 1.1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;            /* corta los títulos largos con "..." */
+            transition: color 0.4s ease;
+        }
+
+        .tarjeta:hover h2,
+        .tarjeta:focus-visible h2 { color: var(--rojo); }
+
+        .datos {
+            display: flex;
+            justify-content: space-between;
+            gap: 1vw;
+            margin-top: 0.3vw;
+            font-weight: 300;
+            font-size: 1vw;
+            color: rgba(245, 245, 242, 0.6);
+        }
+
+        .vacio {
+            font-weight: 300;
+            font-size: 1.2vw;
+        }
+
+        .fin {
+            margin-top: 3vw;
+            text-align: center;
+        }
+
+        #centinela { height: 1px; }             /* marca el final de la lista */
+
+    </style>
+</head>
+<body>
+
+    <nav class="barra">
+        <a href="index.html" class="logo">Skate Fix</a>
+
+        <label class="buscador">
+            <i class="ph ph-magnifying-glass"></i>
+            <input type="search" id="busqueda" placeholder="Buscar arreglos" aria-label="Buscar">
+        </label>
+
+        <button type="button" class="boton filtro" id="boton-filtro" aria-label="Filtrar por categoría" aria-expanded="false" aria-controls="filtros">
+            <i class="ph ph-funnel"></i>
+        </button>
+    </nav>
+
+    <div class="filtros" id="filtros" hidden>
+        <button type="button" class="boton" data-filtro="todas" aria-pressed="true">Todas</button>
+        <button type="button" class="boton" data-filtro="zapatillas" aria-pressed="false">Zapatillas / Calzados</button>
+        <button type="button" class="boton" data-filtro="hardware" aria-pressed="false">Hardware, Ejes y Ruedas</button>
+        <button type="button" class="boton" data-filtro="ropa" aria-pressed="false">Ropa y Protección</button>
+    </div>
+
+    <main>
+        <header class="encabezado">
+            <h1>Explorar<span>.</span></h1>
+
+            <div class="selector">
+                <button type="button" data-vista="publicaciones" aria-pressed="true">Publicaciones</button>
+                <button type="button" data-vista="tableros" aria-pressed="false">Tableros</button>
+            </div>
+        </header>
+
+        <!-- PUBLICACIONES: las crea el JavaScript a partir de la lista -->
+        <section class="grilla" id="publicaciones"></section>
+
+        <!-- Molde de cada publicación -->
+        <template id="molde">
+            <article class="tarjeta">
+                <div class="foto">
+                    <i class="ph ph-play-circle"></i>
+                    <video controls playsinline preload="metadata"></video>
+                </div>
+                <h2></h2>
+                <p class="datos"><span></span><span></span></p>
+            </article>
+        </template>
+
+        <!-- TABLEROS: contenido de ejemplo -->
+        <section class="grilla" id="tableros" hidden>
+            <a href="#" class="tarjeta" data-categoria="zapatillas">
+                <div class="foto">
+                    <i class="ph ph-squares-four"></i>
+                    <img src="images/tablero-zapatillas.jpg" alt="" onerror="this.remove()">
+                </div>
+                <h2>Salva tus zapatillas</h2>
+                <p class="datos"><span>Zapatillas / Calzados</span><span>6 tutoriales</span></p>
+            </a>
+
+            <a href="#" class="tarjeta" data-categoria="hardware">
+                <div class="foto">
+                    <i class="ph ph-squares-four"></i>
+                    <img src="images/tablero-ruedas.jpg" alt="" onerror="this.remove()">
+                </div>
+                <h2>Mantenimiento de ruedas y ejes</h2>
+                <p class="datos"><span>Hardware, Ejes y Ruedas</span><span>4 tutoriales</span></p>
+            </a>
+
+            <a href="#" class="tarjeta" data-categoria="ropa">
+                <div class="foto">
+                    <i class="ph ph-squares-four"></i>
+                    <img src="images/tablero-ropa.jpg" alt="" onerror="this.remove()">
+                </div>
+                <h2>Ropa que aguanta caídas</h2>
+                <p class="datos"><span>Ropa y Protección</span><span>5 tutoriales</span></p>
+            </a>
+        </section>
+
+        <p class="vacio" id="vacio" role="status" hidden>No hay resultados. Prueba con otra palabra o categoría.</p>
+        <p class="vacio fin" id="fin" hidden>Ya viste todas las publicaciones.</p>
+        <div id="centinela"></div>
+    </main>
+
+    <script>
+        // LISTA DE VIDEOS: para publicar uno nuevo, copia una línea y cambia sus datos (el más nuevo va arriba)
+        const publicaciones = [
+            { titulo: "Blindaje de talón: Masilla de goma casera para suelas comidas", categoria: "zapatillas", hace: "Hace 2 horas", video: "videos.png" },
+            { titulo: "Lavado profundo de rodamientos con tinner o keroseno y lubricación", categoria: "hardware", hace: "Hace 10 horas", video: "videos.png" },
+            { titulo: "Forro interno de jeans con parches", categoria: "ropa", hace: "Hace 1 día", video: "videos.png" },
+            { titulo: "Parche interno de tela + silicona fría en zona de raspado", categoria: "zapatillas", hace: "Hace 2 días", video: "videos.png" },
+            { titulo: "Cómo cambiar la lija sin burbujas", categoria: "hardware", hace: "Hace 3 días", video: "videos.png" },
+            { titulo: "Costura reforzada para cordones rotos", categoria: "zapatillas", hace: "Hace 3 días", video: "videos.png" },
+            { titulo: "Rodilleras: cambio de elásticos gastados", categoria: "ropa", hace: "Hace 4 días", video: "videos.png" },
+            { titulo: "Rotación de ruedas para un desgaste parejo", categoria: "hardware", hace: "Hace 5 días", video: "videos.png" },
+            { titulo: "Pegado de suela despegada en la punta", categoria: "zapatillas", hace: "Hace 6 días", video: "videos.png" },
+            { titulo: "Parche para el codo de la polera", categoria: "ropa", hace: "Hace 1 semana", video: "videos.png" },
+            { titulo: "Ajuste de ejes y cambio de gomas", categoria: "hardware", hace: "Hace 1 semana", video: "videos.png" },
+            { titulo: "Protector casero para la zona del ollie", categoria: "zapatillas", hace: "Hace 2 semanas", video: "videos.png" }
+        ];
+
+        const nombres = {
+            zapatillas: "Zapatillas / Calzados",
+            hardware: "Hardware, Ejes y Ruedas",
+            ropa: "Ropa y Protección"
+        };
+
+        const POR_TANDA = 4;                    // cuántos videos se cargan cada vez
+
+        const busqueda = document.getElementById("busqueda");
+        const botonFiltro = document.getElementById("boton-filtro");
+        const panelFiltros = document.getElementById("filtros");
+        const botonesFiltro = document.querySelectorAll("[data-filtro]");
+        const botonesVista = document.querySelectorAll("[data-vista]");
+        const grilla = document.getElementById("publicaciones");
+        const tableros = document.getElementById("tableros");
+        const molde = document.getElementById("molde");
+        const vacio = document.getElementById("vacio");
+        const fin = document.getElementById("fin");
+        const centinela = document.getElementById("centinela");
+
+        let vista = "publicaciones";
+        let categoria = "todas";
+        let resultados = [];                    // publicaciones que coinciden
+        let mostradas = 0;                      // cuántas ya están en pantalla
+
+        // pasa a minúsculas y quita tildes, así "talon" encuentra "talón"
+        const limpiar = (texto) => texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+        const coincide = (texto, cat) =>
+            limpiar(texto).includes(limpiar(busqueda.value.trim())) && (categoria === "todas" || cat === categoria);
+
+        function crearTarjeta(datos) {
+            const tarjeta = molde.content.firstElementChild.cloneNode(true);
+            const video = tarjeta.querySelector("video");
+            const textos = tarjeta.querySelectorAll("span");
+
+            video.addEventListener("error", () => video.remove());   // si falta el archivo, queda el ícono
+            video.src = datos.video;
+            video.setAttribute("aria-label", datos.titulo);
+
+            tarjeta.querySelector("h2").textContent = datos.titulo;
+            textos[0].textContent = nombres[datos.categoria];
+            textos[1].textContent = datos.hace;
+            return tarjeta;
+        }
+
+        // agrega la siguiente tanda al final de la grilla
+        function cargarMas() {
+            if (vista !== "publicaciones") return;
+
+            resultados.slice(mostradas, mostradas + POR_TANDA).forEach((datos) => grilla.appendChild(crearTarjeta(datos)));
+            mostradas = Math.min(mostradas + POR_TANDA, resultados.length);
+            fin.hidden = mostradas < resultados.length || resultados.length === 0;
+
+            // vuelve a revisar: en pantallas altas el final puede seguir visible
+            observador.unobserve(centinela);
+            if (mostradas < resultados.length) observador.observe(centinela);
+        }
+
+        // avisa cuando el usuario se acerca al final (400px antes)
+        const observador = new IntersectionObserver((entradas) => {
+            if (entradas[0].isIntersecting) cargarMas();
+        }, { rootMargin: "400px" });
+
+        // se ejecuta al buscar, filtrar o cambiar de pestaña
+        function actualizar() {
+            const enPublicaciones = vista === "publicaciones";
+            let visibles = 0;
+
+            observador.unobserve(centinela);
+            grilla.hidden = !enPublicaciones;
+            tableros.hidden = enPublicaciones;
+            grilla.replaceChildren();
+            fin.hidden = true;
+
+            if (enPublicaciones) {
+                resultados = publicaciones.filter((p) => coincide(p.titulo + " " + nombres[p.categoria], p.categoria));
+                mostradas = 0;
+                visibles = resultados.length;
+                cargarMas();
+            } else {
+                tableros.querySelectorAll(".tarjeta").forEach((tarjeta) => {
+                    tarjeta.hidden = !coincide(tarjeta.textContent, tarjeta.dataset.categoria);
+                    if (!tarjeta.hidden) visibles++;
+                });
+            }
+
+            vacio.hidden = visibles > 0;
+        }
+
+        // marca como activo solo el botón elegido
+        function marcar(botones, elegido) {
+            botones.forEach((boton) => boton.setAttribute("aria-pressed", boton === elegido));
+        }
+
+        // al reproducir un video, pausa los demás
+        document.addEventListener("play", (evento) => {
+            document.querySelectorAll("video").forEach((video) => {
+                if (video !== evento.target) video.pause();
+            });
+        }, true);
+
+        busqueda.addEventListener("input", actualizar);
+
+        botonFiltro.addEventListener("click", () => {
+            panelFiltros.hidden = !panelFiltros.hidden;
+            botonFiltro.setAttribute("aria-expanded", !panelFiltros.hidden);
+        });
+
+        botonesFiltro.forEach((boton) => {
+            boton.addEventListener("click", () => {
+                categoria = boton.dataset.filtro;
+                marcar(botonesFiltro, boton);
+                actualizar();
+            });
+        });
+
+        botonesVista.forEach((boton) => {
+            boton.addEventListener("click", () => {
+                vista = boton.dataset.vista;
+                marcar(botonesVista, boton);
+                actualizar();
+            });
+        });
+
+        actualizar(); // primera carga
+    </script>
+
+</body>
+</html>
