@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil · Skate Fix</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="explorar pagina-perfil">
+
+    <nav class="barra">
+        <a href="index.html" class="boton filtro" aria-label="Volver al inicio"><i class="ph ph-arrow-u-up-left"></i></a>
+    </nav>
+
+    <main id="perfil">
+        <header class="encabezado">
+            <h1>Perfil<span>.</span></h1>
+            <div class="selector">
+                <button type="button" data-seccion="publicaciones" aria-pressed="true">Publicaciones</button>
+                <button type="button" data-seccion="tableros" aria-pressed="false">Mis tableros</button>
+                <button type="button" data-seccion="guardados" aria-pressed="false">Guardados</button>
+            </div>
+        </header>
+
+        <!-- PUBLICACIONES HECHAS -->
+        <section data-panel="publicaciones">
+            <div class="grilla"></div>
+            <p class="vacio" hidden>Aún no has publicado nada. <a href="crear.html">Crea tu primer tutorial</a>.</p>
+        </section>
+
+        <!-- TABLEROS CREADOS -->
+        <section data-panel="tableros" hidden>
+            <div class="lista-tableros"></div>
+            <p class="vacio" hidden>Aún no has creado tableros. <a href="crear.html">Arma tu primer tablero</a>.</p>
+        </section>
+
+        <!-- PUBLICACIONES GUARDADAS -->
+        <section data-panel="guardados" hidden>
+            <div class="grilla"></div>
+            <p class="vacio" hidden>Aún no guardaste nada. Pulsa Guardar en un tutorial de <a href="explorar.html">Explorar</a>.</p>
+        </section>
+    </main>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

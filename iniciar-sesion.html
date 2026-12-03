@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión · Skate Fix</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="explorar pagina-login">
+
+    <nav class="barra">
+        <a href="cuenta.html" class="boton filtro" aria-label="Volver a cuenta"><i class="ph ph-arrow-u-up-left"></i></a>
+    </nav>
+
+    <main id="login">
+        <header class="encabezado">
+            <h1>Iniciar sesión<span>.</span></h1>
+        </header>
+
+        <form class="campos login" id="form-login">
+            <label class="campo">Cuenta<input type="text" id="usuario" autocomplete="username" maxlength="60" required></label>
+            <label class="campo">Contraseña<input type="password" id="contrasena" autocomplete="current-password" required></label>
+            <button type="submit" class="boton principal publicar">Entrar</button>
+        </form>
+
+        <p class="vacio" id="mensaje" role="status"></p>
+    </main>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

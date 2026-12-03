@@ -1,0 +1,456 @@
+{
+  "categorias": [
+    {
+      "id": "zapatillas",
+      "nombre": "Zapatillas / Calzados",
+      "subcategorias": [
+        {
+          "nombre": "Suelas y punta",
+          "publicaciones": [
+            {
+              "id": "blindaje-de-talon-masilla",
+              "orden": 1,
+              "titulo": "Blindaje de talón: Masilla de goma casera para suelas comidas",
+              "hace": "Hace 2 horas",
+              "video": "videos.png",
+              "pasos": [
+                {
+                  "titulo": "Limpia la zona",
+                  "descripcion": "Quita polvo y goma suelta."
+                },
+                {
+                  "titulo": "Lija suave",
+                  "descripcion": "Raspa para que la masilla agarre."
+                },
+                {
+                  "titulo": "Prepara la masilla",
+                  "descripcion": "Usa masilla de goma para calzado."
+                },
+                {
+                  "titulo": "Rellena el talón",
+                  "descripcion": "Aplica y alisa la parte comida."
+                },
+                {
+                  "titulo": "Deja secar",
+                  "descripcion": "Respeta el tiempo del envase."
+                }
+              ]
+            },
+            {
+              "id": "pegado-de-suela-despegada",
+              "orden": 9,
+              "titulo": "Pegado de suela despegada en la punta",
+              "hace": "Hace 6 días",
+              "video": "videos.png",
+              "pasos": [
+                {
+                  "titulo": "Limpia la punta",
+                  "descripcion": "Quita tierra y pegamento viejo."
+                },
+                {
+                  "titulo": "Lija",
+                  "descripcion": "Raspa ambas caras."
+                },
+                {
+                  "titulo": "Aplica pegamento",
+                  "descripcion": "Usa uno para calzado."
+                },
+                {
+                  "titulo": "Presiona",
+                  "descripcion": "Junta y sujeta con cinta."
+                },
+                {
+                  "titulo": "Deja secar",
+                  "descripcion": "Respeta el tiempo del envase."
+                }
+              ]
+            },
+            {
+              "id": "protector-casero-para-la",
+              "orden": 12,
+              "titulo": "Protector casero para la zona del ollie",
+              "hace": "Hace 2 semanas",
+              "video": "videos.png",
+              "pasos": [
+                {
+                  "titulo": "Elige el material",
+                  "descripcion": "Cuero o lona gruesa."
+                },
+                {
+                  "titulo": "Corta la forma",
+                  "descripcion": "Cubre la zona que raspa."
+                },
+                {
+                  "titulo": "Limpia",
+                  "descripcion": "La zapatilla debe estar seca."
+                },
+                {
+                  "titulo": "Pega",
+                  "descripcion": "Usa pegamento para calzado."
+                },
+                {
+                  "titulo": "Cose el borde",
+                  "descripcion": "Evita que se levante."
+                },
+                {
+                  "titulo": "Deja secar",
+                  "descripcion": "Espera antes de patinar."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Tela y cordones",
+          "publicaciones": [
+            {
+              "id": "parche-interno-de-tela",
+              "orden": 4,
+              "titulo": "Parche interno de tela + silicona fría en zona de raspado",
+              "hace": "Hace 2 días",
+              "video": "videos.png",
+              "pasos": [
+                {
+                  "titulo": "Limpia el interior",
+                  "descripcion": "La zona debe estar seca."
+                },
+                {
+                  "titulo": "Corta la tela",
+                  "descripcion": "Un poco más grande que el hueco."
+                },
+                {
+                  "titulo": "Aplica silicona fría",
+                  "descripcion": "Capa fina y pareja."
+                },
+                {
+                  "titulo": "Pega el parche",
+                  "descripcion": "Presiona desde dentro."
+                },
+                {
+                  "titulo": "Deja secar",
+                  "descripcion": "No la uses hasta que esté firme."
+                }
+              ]
+            },
+            {
+              "id": "costura-reforzada-para-cordones",
+              "orden": 6,
+              "titulo": "Costura reforzada para cordones rotos",
+              "hace": "Hace 3 días",
+              "video": "videos.png",
+              "pasos": [
+                {
+                  "titulo": "Revisa el cordón",
+                  "descripcion": "Ubica la parte débil."
+                },
+                {
+                  "titulo": "Une los extremos",
+                  "descripcion": "Superpón un par de centímetros."
+                },
+                {
+                  "titulo": "Cose firme",
+                  "descripcion": "Usa hilo grueso."
+                },
+                {
+                  "titulo": "Refuerza",
+                  "descripcion": "Enrolla hilo sobre la unión."
+                },
+                {
+                  "titulo": "Prueba",
+                  "descripcion": "Tira antes de usarlo."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hardware",
+      "nombre": "Hardware, Ejes y Ruedas",
+      "subcategorias": [
+        {
+          "nombre": "Rodamientos y ruedas",
+          "publicaciones": [
+            {
+              "id": "lavado-profundo-de-rodamientos",
+              "orden": 2,
+              "titulo": "Lavado profundo de rodamientos con tinner o keroseno y lubricación",
+              "hace": "Hace 10 horas",
+              "video": "videos.png",
+              "pasos": [
+                {
+                  "titulo": "Ventila el lugar",
+                  "descripcion": "Usa guantes y aléjate del fuego."
+                },
+                {
+                  "titulo": "Saca los rodamientos",
+                  "descripcion": "Retira ruedas y rodamientos con cuidado."
+                },
+                {
+                  "titulo": "Abre las tapas",
+                  "descripcion": "Solo si son desmontables."
+                },
+                {
+                  "titulo": "Lava",
+                  "descripcion": "Agítalos en un frasco con el líquido."
+                },
+                {
+                  "titulo": "Seca bien",
+                  "descripcion": "No deben quedar restos."
+                },
+                {
+                  "titulo": "Lubrica y arma",
+                  "descripcion": "Una gota por rodamiento."
+                }
+              ]
+            },
+            {
+              "id": "rotacion-de-ruedas-para",
+              "orden": 8,
+              "titulo": "Rotación de ruedas para un desgaste parejo",
+              "hace": "Hace 5 días",
+              "video": "videos.png",
+              "pasos": [
+                {
+                  "titulo": "Mira el desgaste",
+                  "descripcion": "Identifica el lado más gastado."
+                },
+                {
+                  "titulo": "Afloja las tuercas",
+                  "descripcion": "Usa tu llave de skate."
+                },
+                {
+                  "titulo": "Cambia posiciones",
+                  "descripcion": "Cruza las ruedas en X."
+                },
+                {
+                  "titulo": "Voltéalas",
+                  "descripcion": "El lado gastado pasa al otro lado."
+                },
+                {
+                  "titulo": "Ajusta",
+                  "descripcion": "Deben girar libres y sin juego."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Lija y ejes",
+          "publicaciones": [
+            {
+              "id": "como-cambiar-la-lija",
+              "orden": 5,
+              "titulo": "Cómo cambiar la lija sin burbujas",
+              "hace": "Hace 3 días",
+              "video": "videos.png",
+              "pasos": [
+                {
+                  "titulo": "Retira la lija vieja",
+                  "descripcion": "Calienta un poco y despega."
+                },
+                {
+                  "titulo": "Limpia la tabla",
+                  "descripcion": "Quita restos de pegamento."
+                },
+                {
+                  "titulo": "Centra la lija",
+                  "descripcion": "Colócala sin presionar aún."
+                },
+                {
+                  "titulo": "Pega del centro afuera",
+                  "descripcion": "Así sacas el aire."
+                },
+                {
+                  "titulo": "Recorta",
+                  "descripcion": "Marca el borde y corta con cúter."
+                },
+                {
+                  "titulo": "Quita burbujas",
+                  "descripcion": "Pincha y presiona."
+                }
+              ]
+            },
+            {
+              "id": "ajuste-de-ejes-y",
+              "orden": 11,
+              "titulo": "Ajuste de ejes y cambio de gomas",
+              "hace": "Hace 1 semana",
+              "video": "videos.png",
+              "pasos": [
+                {
+                  "titulo": "Desarma el eje",
+                  "descripcion": "Quita la tuerca principal."
+                },
+                {
+                  "titulo": "Revisa las gomas",
+                  "descripcion": "Cambia las rotas o aplastadas."
+                },
+                {
+                  "titulo": "Coloca las nuevas",
+                  "descripcion": "Respeta el orden original."
+                },
+                {
+                  "titulo": "Ajusta la tuerca",
+                  "descripcion": "Poco a poco."
+                },
+                {
+                  "titulo": "Prueba el giro",
+                  "descripcion": "Ajusta a tu gusto."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ropa",
+      "nombre": "Ropa y Protección",
+      "subcategorias": [
+        {
+          "nombre": "Ropa",
+          "publicaciones": [
+            {
+              "id": "forro-interno-de-jeans",
+              "orden": 3,
+              "titulo": "Forro interno de jeans con parches",
+              "hace": "Hace 1 día",
+              "video": "videos.png",
+              "pasos": [
+                {
+                  "titulo": "Elige la tela",
+                  "descripcion": "Usa un retazo resistente."
+                },
+                {
+                  "titulo": "Marca la zona",
+                  "descripcion": "Mide la parte gastada."
+                },
+                {
+                  "titulo": "Corta el parche",
+                  "descripcion": "Deja un margen alrededor."
+                },
+                {
+                  "titulo": "Fija por dentro",
+                  "descripcion": "Sujeta con alfileres."
+                },
+                {
+                  "titulo": "Cose",
+                  "descripcion": "Haz puntadas juntas en el borde."
+                }
+              ]
+            },
+            {
+              "id": "parche-para-el-codo",
+              "orden": 10,
+              "titulo": "Parche para el codo de la polera",
+              "hace": "Hace 1 semana",
+              "video": "videos.png",
+              "pasos": [
+                {
+                  "titulo": "Corta el parche",
+                  "descripcion": "Cubre el agujero con margen."
+                },
+                {
+                  "titulo": "Colócalo",
+                  "descripcion": "Sujétalo por fuera o dentro."
+                },
+                {
+                  "titulo": "Cose el borde",
+                  "descripcion": "Puntadas cortas y juntas."
+                },
+                {
+                  "titulo": "Refuerza",
+                  "descripcion": "Cruza costuras en el centro."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Protección",
+          "publicaciones": [
+            {
+              "id": "rodilleras-cambio-de-elasticos",
+              "orden": 7,
+              "titulo": "Rodilleras: cambio de elásticos gastados",
+              "hace": "Hace 4 días",
+              "video": "videos.png",
+              "pasos": [
+                {
+                  "titulo": "Revisa la rodillera",
+                  "descripcion": "La espuma y la carcasa deben estar sanas."
+                },
+                {
+                  "titulo": "Retira el elástico",
+                  "descripcion": "Descose sin romper la tela."
+                },
+                {
+                  "titulo": "Mide el nuevo",
+                  "descripcion": "Guíate por el anterior."
+                },
+                {
+                  "titulo": "Cose",
+                  "descripcion": "Haz doble costura."
+                },
+                {
+                  "titulo": "Prueba el ajuste",
+                  "descripcion": "No debe moverse ni apretar."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tableros": [
+    {
+      "id": "calzado",
+      "titulo": "Calzado al 100%: Guía de Emergencia",
+      "categoria": "zapatillas",
+      "hace": "Hace 10 horas",
+      "publicaciones": [
+        "parche-interno-de-tela",
+        "blindaje-de-talon-masilla",
+        "costura-reforzada-para-cordones",
+        "pegado-de-suela-despegada",
+        "protector-casero-para-la"
+      ]
+    },
+    {
+      "id": "herramientas",
+      "titulo": "Herramientas Baratas & Hacks de Ferretería",
+      "categoria": "hardware",
+      "hace": "Hace 2 días",
+      "publicaciones": [
+        "lavado-profundo-de-rodamientos",
+        "rotacion-de-ruedas-para",
+        "ajuste-de-ejes-y",
+        "como-cambiar-la-lija"
+      ]
+    },
+    {
+      "id": "tablas",
+      "titulo": "Clínica de Tablas: Madera & Lija",
+      "categoria": "hardware",
+      "hace": "Hace 4 días",
+      "publicaciones": [
+        "como-cambiar-la-lija",
+        "protector-casero-para-la"
+      ]
+    },
+    {
+      "id": "ropa",
+      "titulo": "Ropa que aguanta caídas",
+      "categoria": "ropa",
+      "hace": "Hace 1 semana",
+      "publicaciones": [
+        "forro-interno-de-jeans",
+        "rodilleras-cambio-de-elasticos",
+        "parche-para-el-codo"
+      ]
+    }
+  ]
+}

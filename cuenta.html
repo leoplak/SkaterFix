@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuenta · Skate Fix</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="explorar pagina-cuenta">
+
+    <nav class="barra">
+        <a href="index.html" class="boton filtro" aria-label="Volver al inicio"><i class="ph ph-arrow-u-up-left"></i></a>
+    </nav>
+
+    <main id="cuenta">
+        <header class="encabezado">
+            <h1>Cuenta<span>.</span></h1>
+        </header>
+
+        <!-- FOTO, NOMBRE Y DESCRIPCIÓN -->
+        <form class="formulario datos-cuenta" id="form-cuenta">
+            <label class="subir" title="Cambiar foto de perfil">
+                <input type="file" id="archivo-foto" accept="image/*">
+                <span id="foto-perfil"><i class="ph ph-user"></i></span>
+            </label>
+
+            <div class="campos">
+                <label class="campo">Nombre<input type="text" id="nombre" maxlength="40"></label>
+                <label class="campo">Descripción<textarea id="descripcion" maxlength="140"></textarea></label>
+                <button type="submit" class="boton principal publicar">Guardar</button>
+            </div>
+        </form>
+
+        <p class="vacio" id="mensaje" role="status"></p>
+
+        <!-- SESIÓN -->
+        <section class="sesion">
+            <p class="vacio" id="estado-sesion"></p>
+            <a href="iniciar-sesion.html" class="boton" id="boton-sesion">Iniciar sesión</a>
+        </section>
+    </main>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

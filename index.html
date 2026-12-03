@@ -10,208 +10,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
 
-    <style> /* reseteo básico de css */
-        *{
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --negro: #0B0B0B;
-            --gris: #1A1A1A;
-            --blanco: #F5F5F2;
-            --rojo: #FF3B1F;            /* color de acento */
-        }
-
-        body {
-            background-color: var(--negro);
-            color: var(--blanco);
-            font-family: "Outfit", sans-serif;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-
-
-        .inicio {
-            position: relative;                 /* referencia para la barra y los textos */
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;     /* titular arriba, opciones abajo */
-            width: 100%;
-            height: 100vh;                      /* 100% del alto de la pantalla */
-            overflow: hidden;
-        }
-
-        .barra {
-            position: absolute;                 /* se superpone a la imagen del titular */
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 10;
-            display: flex;
-            justify-content: space-between;     /* logo a la izquierda, aviso a la derecha */
-            align-items: center;
-            padding: 1.5vw 2.5vw;
-        }
-
-        .barra .logo {
-            font-family: "Bebas Neue", sans-serif;
-            font-size: 2vw;
-        }
-
-        .barra .aviso {
-            font-weight: 300;
-            font-size: 1vw;
-            opacity: 0.7;
-        }
-
-
-
-        .portada-texto {
-            position: relative;                 /* referencia para la capa naranja */
-            flex: 1;                            /* ocupa todo el espacio entre la barra y las opciones */
-            display: flex;
-            align-items: flex-end;              /* el titular queda abajo */
-            padding: 0 2.5vw 2vw 2.5vw;
-            background-image: var(--foto-portada);   /* la imagen se define en el HTML */
-            background-size: cover;
-            background-position: center;
-        }
-
-        .portada-texto::before {
-            content: "";
-            position: absolute;
-            inset: 0;                           /* cubre toda la imagen */
-            background-color: var(--rojo);
-            opacity: 0.65;
-        }
-
-        .portada-texto h1 {
-            position: relative;                 /* queda por encima de la capa naranja */
-            font-family: "Bebas Neue", sans-serif;
-            font-weight: 400;
-            font-size: 11vw;
-            line-height: 0.85;
-        }
-
-
-
-        .opciones {
-            display: flex;                      /* columnas una al lado de la otra */
-            width: 100%;
-            height: 42vh;
-        }
-
-        .opcion {
-            position: relative;                 /* referencia para la capa roja y el candado */
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            padding: 2vw 2.5vw;
-            overflow: hidden;
-            border-left: 1px solid rgba(255, 255, 255, 0.15);
-            background-color: var(--gris);
-            transition: flex 0.4s cubic-bezier(0.4, 0, 0.2, 1);   /* suave al inicio y al final */
-        }
-
-        .opcion::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background-color: var(--rojo);      /* capa roja: aparece cambiando solo la opacidad */
-            opacity: 0;
-            transition: opacity 0.6s ease-in-out;
-        }
-
-        .opciones:hover .opcion {
-            flex: 0.8;                          /* cuando el cursor está en la sección, todas se achican */
-        }
-
-        .opciones .opcion:hover,
-        .opciones .opcion:focus-visible {
-            flex: 1.6;                          /* y la que tiene el cursor crece */
-        }
-
-        .opcion:hover::after,
-        .opcion:focus-visible::after {
-            opacity: 0.9;                       /* la opción activa se tiñe de rojo */
-        }
-
-        .opcion:focus-visible {
-            outline: 3px solid var(--blanco);
-            outline-offset: -6px;
-        }
-
-        .opcion > * {
-            position: relative;                 /* queda por encima de la capa roja */
-            z-index: 1;
-        }
-
-        .opcion i {
-            font-size: 2.2vw;
-            margin-bottom: 1vw;
-        }
-
-        .opcion h2 {
-            font-family: "Bebas Neue", sans-serif;
-            font-weight: 400;
-            font-size: 5vw;
-            line-height: 0.85;
-            white-space: nowrap;
-        }
-
-        .opcion .descripcion {
-            font-weight: 300;
-            font-size: 1.2vw;
-            line-height: 1.4;
-            width: 22vw;                        /* ancho fijo */
-            max-height: 0;                      /* oculto por defecto */
-            margin-top: 0;
-            opacity: 0;
-            transform: translateY(1vw);         /* empieza un poco más abajo y sube al aparecer */
-            overflow: hidden;
-            transition: opacity 0.2s ease, transform 0.2s ease,
-                        max-height 0.8s cubic-bezier(0.4, 0, 0.2, 1),
-                        margin 0.8s cubic-bezier(0.4, 0, 0.2, 1);   /* al salir el cursor, desaparece rápido */
-        }
-
-        .opcion:hover .descripcion,
-        .opcion:focus-visible .descripcion {
-            max-height: 8vw;
-            margin-top: 1vw;
-            opacity: 1;
-            transform: translateY(0);
-            transition: opacity 0.3s ease 0.25s, transform 0.3s ease 0.25s,
-                        max-height 0.8s cubic-bezier(0.4, 0, 0.2, 1),
-                        margin 0.8s cubic-bezier(0.4, 0, 0.2, 1);   /* el texto espera 0.25s a que la columna ya haya crecido */
-        }
-
-        .opcion .candado {
-            position: absolute;                 /* esquina superior derecha de la columna */
-            top: 1.5vw;
-            right: 1.5vw;
-            display: flex;
-            align-items: center;
-            gap: 0.4vw;
-            font-size: 1vw;
-            font-weight: 400;
-            background-color: rgba(11, 11, 11, 0.7);
-            padding: 0.4vw 0.8vw;
-            border-radius: 2vw;
-        }
-
-        .opcion .candado i {
-            font-size: 1vw;
-            margin: 0;
-        }
-
-    </style>
+    <!-- Tus estilos -->
+    <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
 
@@ -221,7 +21,7 @@
             <span class="aviso">Registrarse</span>
         </nav>
 
-        <header class="portada-texto" style="--foto-portada: url('images/portada.jpg');">
+        <header class="portada-texto" style="background-image: url('assets/images/portada.jpg');">
             <h1>Tu skate,<br>tus arreglos</h1>
         </header>
 
@@ -255,5 +55,7 @@
         </section>
     </main>
 
+    <!-- Tu JavaScript (al final, para que el HTML ya esté cargado) -->
+    <script src="assets/js/script.js"></script>
 </body>
 </html>

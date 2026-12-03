@@ -1,0 +1,797 @@
+/* reseteo básico de css */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --negro: #0B0B0B;
+    --gris: #1A1A1A;
+    --blanco: #F5F5F2;
+    --rojo: #FF3B1F;            /* color de acento */
+}
+
+body {
+    background-color: var(--negro);
+    color: var(--blanco);
+    font-family: "Outfit", sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+
+.inicio {
+    position: relative;                 /* referencia para la barra y los textos */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;     /* titular arriba, opciones abajo */
+    width: 100%;
+    height: 100vh;                      /* 100% del alto de la pantalla */
+    overflow: hidden;
+}
+
+.barra {
+    position: absolute;                 /* se superpone a la imagen del titular */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;     /* logo a la izquierda, aviso a la derecha */
+    align-items: center;
+    padding: 1.5vw 2.5vw;
+}
+
+.barra .logo {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 2vw;
+}
+
+.barra .aviso {
+    font-weight: 300;
+    font-size: 1vw;
+    opacity: 0.7;
+}
+
+
+
+.portada-texto {
+    position: relative;                 /* referencia para la capa naranja */
+    flex: 1;                            /* ocupa todo el espacio entre la barra y las opciones */
+    display: flex;
+    align-items: flex-end;              /* el titular queda abajo */
+    padding: 0 2.5vw 2vw 2.5vw;
+    background-size: cover;
+    background-position: center;
+}
+
+.portada-texto::before {
+    content: "";
+    position: absolute;
+    inset: 0;                           /* cubre toda la imagen */
+    background-color: var(--rojo);
+    opacity: 0.65;
+}
+
+.portada-texto h1 {
+    position: relative;                 /* queda por encima de la capa naranja */
+    font-family: "Bebas Neue", sans-serif;
+    font-weight: 400;
+    font-size: 11vw;
+    line-height: 0.85;
+}
+
+
+
+.opciones {
+    display: flex;                      /* columnas una al lado de la otra */
+    width: 100%;
+    height: 42vh;
+}
+
+.opcion {
+    position: relative;                 /* referencia para la capa roja y el candado */
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2vw 2.5vw;
+    overflow: hidden;
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+    background-color: var(--gris);
+    transition: flex 0.4s cubic-bezier(0.4, 0, 0.2, 1);   /* suave al inicio y al final */
+}
+
+.opcion::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--rojo);      /* capa roja: aparece cambiando solo la opacidad */
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out;
+}
+
+.opciones:hover .opcion {
+    flex: 0.8;                          /* cuando el cursor está en la sección, todas se achican */
+}
+
+.opciones .opcion:hover,
+.opciones .opcion:focus-visible {
+    flex: 1.6;                          /* y la que tiene el cursor crece */
+}
+
+.opcion:hover::after,
+.opcion:focus-visible::after {
+    opacity: 0.9;                       /* la opción activa se tiñe de rojo */
+}
+
+.opcion:focus-visible {
+    outline: 3px solid var(--blanco);
+    outline-offset: -6px;
+}
+
+.opcion > * {
+    position: relative;                 /* queda por encima de la capa roja */
+    z-index: 1;
+}
+
+.opcion i {
+    font-size: 2.2vw;
+    margin-bottom: 1vw;
+}
+
+.opcion h2 {
+    font-family: "Bebas Neue", sans-serif;
+    font-weight: 400;
+    font-size: 5vw;
+    line-height: 0.85;
+    white-space: nowrap;
+}
+
+.opcion .descripcion {
+    font-weight: 300;
+    font-size: 1.2vw;
+    line-height: 1.4;
+    width: 22vw;                        /* ancho fijo */
+    max-height: 0;                      /* oculto por defecto */
+    margin-top: 0;
+    opacity: 0;
+    transform: translateY(1vw);         /* empieza un poco más abajo y sube al aparecer */
+    overflow: hidden;
+    transition: opacity 0.2s ease, transform 0.2s ease,
+                max-height 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+                margin 0.8s cubic-bezier(0.4, 0, 0.2, 1);   /* al salir el cursor, desaparece rápido */
+}
+
+.opcion:hover .descripcion,
+.opcion:focus-visible .descripcion {
+    max-height: 8vw;
+    margin-top: 1vw;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.3s ease 0.25s, transform 0.3s ease 0.25s,
+                max-height 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+                margin 0.8s cubic-bezier(0.4, 0, 0.2, 1);   /* el texto espera 0.25s a que la columna ya haya crecido */
+}
+
+/* El candado va después de .opcion > * para conservar su posición absoluta */
+.opcion .candado {
+    position: absolute;                 /* esquina superior derecha de la columna */
+    top: 1.5vw;
+    right: 1.5vw;
+    display: flex;
+    align-items: center;
+    gap: 0.4vw;
+    font-size: 1vw;
+    font-weight: 400;
+    background-color: rgba(11, 11, 11, 0.7);
+    padding: 0.4vw 0.8vw;
+    border-radius: 2vw;
+}
+
+.opcion .candado i {
+    font-size: 1vw;
+    margin: 0;
+}
+
+
+
+/* ========== PÁGINA EXPLORAR ========== */
+
+:root {
+    --linea: rgba(255, 255, 255, 0.15);
+}
+
+button,
+input {
+    font: inherit;
+    color: inherit;
+}
+
+button { cursor: pointer; }
+
+[hidden] { display: none !important; }   /* asegura que lo oculto no se vea */
+
+:focus-visible {
+    outline: 2px solid var(--blanco);
+    outline-offset: 3px;
+}
+
+.explorar .barra {
+    position: sticky;                   /* se queda arriba al bajar */
+    gap: 1vw;
+    padding: 1.2vw 2.5vw;
+    background-color: var(--negro);
+    border-bottom: 1px solid var(--linea);
+}
+
+.explorar .logo {
+    white-space: nowrap;
+    margin-right: 1vw;
+}
+
+.buscador {
+    flex: 1;                            /* ocupa el espacio libre */
+    display: flex;
+    align-items: center;
+    gap: 0.8vw;
+    padding: 0 1.2vw;
+    height: 3.2vw;
+    background-color: var(--gris);
+    border: 1px solid var(--linea);
+    border-radius: 2vw;
+    font-size: 1.1vw;
+    transition: border-color 0.4s ease;
+}
+
+.buscador:focus-within { border-color: var(--rojo); }
+
+.buscador input {
+    flex: 1;
+    min-width: 0;
+    background: none;
+    border: none;
+    outline: none;
+}
+
+.boton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 3.2vw;
+    padding: 0 1.5vw;
+    background: transparent;
+    border: 1px solid var(--linea);
+    border-radius: 2vw;
+    font-size: 1vw;
+    white-space: nowrap;
+    transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.boton:hover,
+.boton[aria-expanded="true"] {
+    background-color: var(--rojo);
+    border-color: var(--rojo);
+}
+
+.boton.principal {
+    background-color: var(--rojo);
+    border-color: var(--rojo);
+}
+
+.boton.principal:hover {
+    background-color: var(--blanco);
+    border-color: var(--blanco);
+    color: var(--negro);
+}
+
+.boton.filtro {
+    width: 3.2vw;
+    padding: 0;
+    font-size: 1.4vw;
+}
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8vw;
+    padding: 1.2vw 2.5vw;
+    border-bottom: 1px solid var(--linea);
+}
+
+.filtros .boton[aria-pressed="true"] {
+    background-color: var(--rojo);
+    border-color: var(--rojo);
+}
+
+.explorar main { padding: 3vw 2.5vw 4vw; }
+
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2vw;
+    margin-bottom: 2.5vw;
+}
+
+.encabezado h1 {
+    font-family: "Bebas Neue", sans-serif;
+    font-weight: 400;
+    font-size: 9vw;
+    line-height: 0.85;
+}
+
+.encabezado h1 span { color: var(--rojo); }
+
+.selector {
+    display: flex;
+    padding: 0.3vw;
+    background-color: var(--gris);
+    border-radius: 3vw;
+}
+
+.selector button {
+    padding: 0.7vw 1.8vw;
+    background: transparent;
+    border: none;
+    border-radius: 3vw;
+    font-size: 1.1vw;
+    transition: background-color 0.4s ease;
+}
+
+.selector button[aria-pressed="true"] { background-color: var(--rojo); }
+
+.grilla {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));   /* 2 columnas iguales */
+    gap: 2.5vw 1.5vw;
+}
+
+.foto {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-color: var(--gris);
+    border-radius: 0.6vw;
+}
+
+.foto i {
+    font-size: 2.5vw;
+    opacity: 0.4;
+}
+
+.foto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;                  /* llena el espacio sin deformarse */
+}
+
+.foto::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--rojo);      /* misma capa roja de la pantalla principal */
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out;
+}
+
+a.tarjeta:hover .foto::after,
+a.tarjeta:focus-visible .foto::after { opacity: 0.5; }   /* solo en tableros: no tapa los videos */
+
+article .foto::after { display: none; }
+
+.foto video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;                /* se ve el video completo, sin recortes */
+    background-color: #000;
+}
+
+.tarjeta h2 {
+    margin-top: 1vw;
+    font-family: "Bebas Neue", sans-serif;
+    font-weight: 400;
+    font-size: 2.2vw;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;            /* corta los títulos largos con "..." */
+    transition: color 0.4s ease;
+}
+
+.tarjeta:hover h2,
+.tarjeta:focus-visible h2 { color: var(--rojo); }
+
+.datos {
+    display: flex;
+    justify-content: space-between;
+    gap: 1vw;
+    margin-top: 0.3vw;
+    font-weight: 300;
+    font-size: 1vw;
+    color: rgba(245, 245, 242, 0.6);
+}
+
+.vacio {
+    font-weight: 300;
+    font-size: 1.2vw;
+}
+
+.fin {
+    margin-top: 3vw;
+    text-align: center;
+}
+
+#centinela { height: 1px; }             /* marca el final de la lista */
+
+
+
+/* ========== TABLEROS ========== */
+.lista-tableros {
+    display: flex;
+    flex-direction: column;
+    gap: 2vw;
+}
+
+.tablero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);   /* miniaturas | texto */
+    gap: 2vw;
+    padding: 2vw;
+    background-color: var(--gris);
+    border: 1px solid var(--linea);
+    border-radius: 2vw;
+    transition: border-color 0.4s ease;
+}
+
+.tablero:hover { border-color: var(--rojo); }
+
+.miniaturas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6vw;
+    align-self: start;
+}
+
+.miniatura {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 0.8vw;
+    font-size: 1.6vw;
+}
+
+.miniatura img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;                       /* permite cortar los textos largos */
+}
+
+.info h2,
+.titulo-tablero {
+    font-family: "Bebas Neue", sans-serif;
+    font-weight: 400;
+    font-size: 2.6vw;
+    line-height: 1.1;
+}
+
+.info ul {
+    margin-top: 1vw;
+    list-style-position: inside;        /* hace visibles las viñetas */
+    font-weight: 300;
+    font-size: 1.1vw;
+    line-height: 1.6;
+}
+
+.info li {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.info .mas,
+.info .hace {
+    font-size: 1vw;
+    opacity: 0.6;
+}
+
+.info .hace {
+    margin-top: auto;                   /* empuja la fecha hacia abajo */
+    align-self: flex-end;
+}
+
+.volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5vw;
+    font-size: 1.1vw;
+}
+
+.volver:hover { color: var(--rojo); }
+
+.titulo-tablero { margin: 1.2vw 0 2vw; }
+
+
+
+/* ========== TUTORIAL ========== */
+article.tarjeta { cursor: pointer; }
+article.tarjeta video { pointer-events: none; }
+
+.tutorial {
+    max-width: 60vw;
+    margin: 0 auto;                     /* centrado */
+}
+
+.tutorial .volver {
+    background: none;
+    border: none;
+    margin-bottom: 1.2vw;
+}
+
+.tutorial .foto img,
+.tutorial .foto video {
+    object-fit: contain;
+}
+
+.pasos {
+    list-style: none;
+    counter-reset: paso;                /* numera los pasos */
+}
+
+.pasos li {
+    counter-increment: paso;
+    display: grid;
+    grid-template-columns: 4vw 1fr;
+    column-gap: 1vw;
+    padding: 1.2vw 0;
+    border-top: 1px solid var(--linea);
+}
+
+.pasos li::before {
+    content: counter(paso);
+    grid-row: span 2;
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 3.5vw;
+    line-height: 1;
+    color: var(--rojo);
+}
+
+.pasos h3 {
+    font-weight: 500;
+    font-size: 1.4vw;
+}
+
+.pasos p {
+    font-weight: 300;
+    font-size: 1.1vw;
+    opacity: 0.7;
+}
+
+
+
+/* ========== PÁGINA CREAR ========== */
+.formulario {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5vw;
+    align-items: start;
+}
+
+.subir {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background-color: var(--gris);
+    border: 1px dashed var(--linea);
+    border-radius: 1vw;
+    cursor: pointer;
+}
+
+.subir:hover,
+.subir:focus-within { border-color: var(--rojo); }
+
+.subir input {
+    position: absolute;
+    opacity: 0;                         /* oculto, pero sigue funcionando */
+    width: 1px;
+    height: 1px;
+}
+
+#vista-previa img,
+#vista-previa video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.campos {
+    display: flex;
+    flex-direction: column;
+    gap: 1vw;
+}
+
+.campo,
+.campos h2,
+.cabecera-seleccion h2 {
+    font-family: "Bebas Neue", sans-serif;
+    font-weight: 400;
+    font-size: 2vw;
+}
+
+.campos input {
+    width: 100%;
+    padding: 0.7vw 1vw;
+    font-family: "Outfit", sans-serif;
+    font-size: 1.1vw;
+    background-color: var(--gris);
+    border: 1px solid var(--linea);
+    border-radius: 0.6vw;
+}
+
+#lista-pasos {
+    display: flex;
+    flex-direction: column;
+    gap: 1vw;
+    padding-left: 1.5vw;
+    font-size: 1.1vw;
+}
+
+#lista-pasos input { margin-bottom: 0.4vw; }
+
+.quitar {
+    background: none;
+    border: none;
+    opacity: 0.6;
+}
+
+.publicar { align-self: flex-end; }
+
+.cabecera-seleccion {
+    display: flex;
+    align-items: center;
+    gap: 0.6vw;
+    margin-bottom: 1vw;
+}
+
+.cabecera-seleccion h2 { margin-right: auto; }
+
+.boton[aria-pressed="true"] {
+    background-color: var(--rojo);
+    border-color: var(--rojo);
+}
+
+.seleccion {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: 1vw;
+    max-height: 40vw;
+    overflow-y: auto;                   /* la lista se desplaza por dentro */
+}
+
+.opcion-archivo {
+    min-width: 0;
+    text-align: left;
+    background: none;
+    border: 2px solid transparent;
+    border-radius: 0.8vw;
+    padding: 0.3vw;
+}
+
+.opcion-archivo[aria-pressed="true"] { border-color: var(--rojo); }
+
+.opcion-archivo .nombre {
+    display: block;
+    margin-top: 0.4vw;
+    font-size: 0.9vw;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.acciones {
+    display: flex;
+    gap: 0.8vw;
+    margin-bottom: 1.5vw;
+}
+
+.etiquetas {
+    display: flex;
+    flex-wrap: wrap;                    /* bajan de línea si no caben */
+    gap: 0.8vw;
+}
+
+
+
+/* ========== PÁGINA PERFIL ========== */
+.vacio a { color: var(--rojo); }        /* los enlaces de los avisos se ven como enlaces */
+
+.pagina-perfil .miniatura video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* lo que todavía no se puede abrir no reacciona al cursor */
+.pagina-perfil .mia:hover h2 { color: inherit; }
+.pagina-perfil div.tablero:hover { border-color: var(--linea); }
+
+
+
+/* ========== PÁGINA CUENTA Y SESIÓN ========== */
+.formulario.datos-cuenta {
+    grid-template-columns: 20vw minmax(0, 1fr);   /* foto | campos */
+    gap: 3vw;
+}
+
+.datos-cuenta .subir { border-radius: 50%; }      /* foto circular */
+
+#foto-perfil i {
+    font-size: 5vw;
+    opacity: 0.4;
+}
+
+#foto-perfil img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;                            /* llena el círculo sin deformarse */
+}
+
+.campos textarea {
+    display: block;
+    width: 100%;
+    min-height: 9vw;
+    padding: 0.7vw 1vw;
+    font-family: "Outfit", sans-serif;
+    font-size: 1.1vw;
+    color: inherit;
+    background-color: var(--gris);
+    border: 1px solid var(--linea);
+    border-radius: 0.6vw;
+    resize: vertical;
+}
+
+.sesion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 3vw;
+    padding-top: 2vw;
+    border-top: 1px solid var(--linea);
+}
+
+.login { max-width: 32vw; }
+.login .publicar { align-self: stretch; }         /* botón a todo el ancho */

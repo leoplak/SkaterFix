@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear · Skate Fix</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="explorar pagina-crear">
+
+    <nav class="barra">
+        <a href="index.html" class="boton filtro" aria-label="Volver al inicio"><i class="ph ph-arrow-u-up-left"></i></a>
+    </nav>
+
+    <main id="crear">
+        <header class="encabezado">
+            <h1>Crear<span>.</span></h1>
+            <div class="selector">
+                <button type="button" data-modo="video" aria-pressed="true">Video/Foto</button>
+                <button type="button" data-modo="tablero" aria-pressed="false">Tablero</button>
+            </div>
+        </header>
+
+        <!-- VIDEO / FOTO -->
+        <form class="formulario" id="form-video">
+            <label class="subir">
+                <input type="file" id="archivo" accept="image/*,video/*" required>
+                <span id="vista-previa"><i class="ph ph-image"></i> Elegir archivo</span>
+            </label>
+
+            <div class="campos">
+                <label class="campo">Título<input type="text" required maxlength="80"></label>
+
+                <h2>Pasos <small id="contador"></small></h2>
+                <ol id="lista-pasos"></ol>
+                <button type="button" class="boton" id="agregar-paso">Añadir paso</button>
+
+                <h2>Etiquetas</h2>
+                    <div class="etiquetas" id="etiquetas">
+                        <button type="button" class="boton" data-etiqueta="todas" aria-pressed="false">Todas</button>
+                        <button type="button" class="boton" data-etiqueta="zapatillas" aria-pressed="false">Zapatillas / Calzados</button>
+                        <button type="button" class="boton" data-etiqueta="hardware" aria-pressed="false">Hardware, Ejes y Ruedas</button>
+                        <button type="button" class="boton" data-etiqueta="ropa" aria-pressed="false">Ropa y Protección</button>
+                    </div>
+                <button type="submit" class="boton principal publicar">Publicar</button>
+            </div>
+        </form>
+
+        <!-- TABLERO -->
+        <form class="formulario" id="form-tablero" hidden>
+            <div>
+                <div class="cabecera-seleccion">
+                    <h2>Seleccionar archivos</h2>
+                    <button type="button" class="boton filtro" data-origen="likes" aria-pressed="true" aria-label="Con me gusta"><i class="ph ph-heart"></i></button>
+                    <button type="button" class="boton filtro" data-origen="guardados" aria-pressed="false" aria-label="Guardados"><i class="ph ph-bookmark-simple"></i></button>
+                </div>
+                <div class="seleccion" id="seleccion"></div>
+                <p class="vacio" id="sin-archivos" hidden>Aún no tienes archivos aquí. Marca publicaciones en <a href="explorar.html">Explorar</a>.</p>
+            </div>
+
+            <div class="campos">
+                <label class="campo">Título<input type="text" required maxlength="80"></label>
+                <button type="submit" class="boton principal publicar">Publicar</button>
+            </div>
+        </form>
+
+        <p class="vacio" id="mensaje" role="status"></p>
+    </main>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
